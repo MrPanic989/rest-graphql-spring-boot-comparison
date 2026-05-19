@@ -1,0 +1,30 @@
+schema {
+    query: Query
+}
+
+type Query {
+    students(page: Int = 0, size: Int = 20): [Student!]!
+    student(id: ID!): Student
+
+    courses(page: Int = 0, size: Int = 20): [Course!]!
+    course(id: ID!): Course
+}
+
+type Student {
+    id: ID!
+    matriculationNumber: String!
+    firstName: String!
+    lastName: String!
+    email: String!
+    semester: Int!
+    courses: [Course!]!
+}
+
+type Course {
+    id: ID!
+    code: String!
+    title: String!
+    description: String
+    ects: Int!
+    students: [Student!]!
+}

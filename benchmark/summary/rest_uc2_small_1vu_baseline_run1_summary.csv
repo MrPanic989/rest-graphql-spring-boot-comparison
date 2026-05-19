@@ -1,0 +1,2 @@
+run_id,api,scenario,dataset,users,network,run,samples,errors,error_rate_percent,duration_s,throughput,median_latency_ms,p95_latency_ms,avg_latency_ms,avg_response_bytes,avg_sent_bytes,sql_total,sql_per_sample,entity_loads_per_sample,collection_loads_per_sample,app_avg_cpu_percent,app_avg_memory_mib,db_avg_cpu_percent,db_avg_memory_mib
+rest_uc2_small_1vu_baseline_run1,rest,uc2,small,1,baseline,1,100734,0,0.0000,59.9580,1680.0761,1.0000,1.0000,0.5542,283.7101,157.0000,100734,1.0000,1.0000,0.0000,24.7890,809.3048,11.1152,74.9748

@@ -1,0 +1,2 @@
+run_id,api,scenario,dataset,users,network,run,samples,errors,error_rate_percent,duration_s,throughput,median_latency_ms,p95_latency_ms,avg_latency_ms,avg_response_bytes,avg_sent_bytes,sql_total,sql_per_sample,entity_loads_per_sample,collection_loads_per_sample,app_avg_cpu_percent,app_avg_memory_mib,db_avg_cpu_percent,db_avg_memory_mib
+graphql_uc4_small_100vu_baseline_run2,graphql,uc4,small,100,baseline,2,505507,0,0.0000,59.9680,8429.6125,11.0000,27.0000,11.7332,3613.7129,299.0000,1011014,2.0000,51.0000,1.0000,411.7609,1452.8779,236.4357,79.0265

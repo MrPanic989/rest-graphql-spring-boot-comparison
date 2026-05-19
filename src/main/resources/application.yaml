@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: api-comparison
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/thesisdb}
+    username: ${SPRING_DATASOURCE_USERNAME:thesisuser}
+    password: ${SPRING_DATASOURCE_PASSWORD:thesispass}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        #During development this was set to true fro readability of logged SQL.
+        #Disabled for benchmark runs to avoid the cost of formatting every executed statement
+        #format_sql: true
+        format_sql: false
+        #Required for report the number of SQL statements per scenario
+        generate_statistics: true
+
+  sql:
+    init:
+      mode: never
+
+  graphql:
+    graphiql:
+      enabled: true
+    schema:
+      printer:
+        enabled: true
+
+server:
+  port: 8080
+
+logging:
+  level:
+    #For development phase was this setting ok, but for benchmark it can toggle performance
+    #org.hibernate.SQL: debug
+    #org.hibernate.orm.jdbc.bind: trace
+    org.hibernate.SQL: warn
+    org.hibernate.orm.jdbc.bind: off
+
+app:
+  seed:
+    enabled: ${APP_SEED_ENABLED:true}
+    mode: ${APP_SEED_MODE:dev}
+    clear-before-seed: ${APP_SEED_CLEAR_BEFORE_SEED:true}

@@ -1,0 +1,47 @@
+services:
+  app:
+    build: .
+    container_name: thesis-app
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/thesisdb
+      SPRING_DATASOURCE_USERNAME: thesisuser
+      SPRING_DATASOURCE_PASSWORD: thesispass
+      APP_SEED_ENABLED: "true"
+      APP_SEED_MODE: ${SEED_MODE:-dev}
+      APP_SEED_CLEAR_BEFORE_SEED: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:17.9
+    container_name: thesis-postgres
+    environment:
+      POSTGRES_DB: thesisdb
+      POSTGRES_USER: thesisuser
+      POSTGRES_PASSWORD: thesispass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U thesisuser -d thesisdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  #port 8474 is for Toxiproxy API configuration and 8666 our artificial API port for tesgts
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy
+    container_name: thesis-toxiproxy
+    command: [ "-host=0.0.0.0" ]
+    ports:
+      - "8474:8474"
+      - "8666:8666"
+    depends_on:
+      - app
+
+volumes:
+  postgres_data:

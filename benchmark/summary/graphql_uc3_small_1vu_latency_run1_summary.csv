@@ -1,0 +1,2 @@
+run_id,api,scenario,dataset,users,network,run,samples,errors,error_rate_percent,duration_s,throughput,median_latency_ms,p95_latency_ms,avg_latency_ms,avg_response_bytes,avg_sent_bytes,sql_total,sql_per_sample,entity_loads_per_sample,collection_loads_per_sample,app_avg_cpu_percent,app_avg_memory_mib,db_avg_cpu_percent,db_avg_memory_mib
+graphql_uc3_small_1vu_latency_run1,graphql,uc3,small,1,latency,1,352,0,0.0000,59.8630,5.8801,169.0000,176.0000,169.0256,618.7528,290.0000,704,2.0000,6.0000,1.0000,8.0281,704.3048,0.5824,77.5786
